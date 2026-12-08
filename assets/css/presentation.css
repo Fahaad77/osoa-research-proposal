@@ -305,7 +305,7 @@ dialog dd { margin: 0 0 10px; }
   .rq { width: 41px; height: 41px; font-size: 15px; }
   .cycle { max-width: 380px; margin: auto; }
   .cycle-center { width: 34%; }
-  .cycle-center b { font-size: 22px; }
+  .cycle-center b { font-size: clamp(14px, 4.4vw, 21px); }
   .cycle-center span { font-size: 12px; }
   .cycle-node { font-size: clamp(11px, 3.2vw, 17px); padding: 4px 5px; }
   .stage-descriptions, table { font-size: 15px; }

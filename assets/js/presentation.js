@@ -137,7 +137,7 @@ function openPresenter() {
   }
   const doc = presenterWindow.document;
   doc.open();
-  doc.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>OSOA · Presenter Notes</title>
+  doc.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>One Student, One Agent · Presenter Notes</title>
     <style>
       body { max-width: 50rem; margin: auto; padding: 24px; color: #101820; background: #f7f5f0; font: 18px/1.5 system-ui, sans-serif; }
       h1 { color: #1c355e; font-size: 28px; } button { font: inherit; padding: 5px 12px; margin-right: 6px; }

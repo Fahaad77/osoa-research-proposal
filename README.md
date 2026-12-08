@@ -4,7 +4,7 @@ A seven-slide MA research proposal by Najla Almotiri. Open `index.html` in a bro
 
 Click or tap the slide, press Space or →, or use the forward button to reveal the next item. An additional advance after the final reveal opens the next slide. ← steps back through the builds. Click the slide number to jump to any slide. Numeric hashes such as `#5` open a slide at its first build.
 
-Use **Presenter** or N to open synchronized speaker notes. Use F for fullscreen, ? for help, and the browser’s Print command to save a seven-page widescreen PDF with all builds visible. The circular OSOA workflow, dashboard preview, timeline, and bibliography have their own controls.
+Use **Presenter** or N to open synchronized speaker notes. Use F for fullscreen, ? for help, and the browser’s Print command to save a seven-page widescreen PDF with all builds visible. The agentic AI instructional cycle, dashboard preview, timeline, and bibliography have their own controls.
 
 ## Edit the deck
 

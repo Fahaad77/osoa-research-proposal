@@ -198,6 +198,7 @@ strong, b { font-weight: 600; }
 [data-stage="4"] { left: 17%; top: 35%; }
 .stage-descriptions { padding: 0; list-style: none; font-size: 20px; }
 .stage-descriptions strong { display: block; color: var(--navy); margin-bottom: 4px; }
+.workflow-links { display: grid; justify-items: start; }
 .text-button { border: 0; background: transparent; color: var(--deep-teal); padding: 6px 0; font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
 
 .methodology .slide-body { gap: 10px; }

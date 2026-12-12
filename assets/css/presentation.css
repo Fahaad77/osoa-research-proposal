@@ -201,7 +201,7 @@ strong, b { font-weight: 600; }
 .text-button { border: 0; background: transparent; color: var(--deep-teal); padding: 6px 0; font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
 
 .methodology .slide-body { gap: 10px; }
-.methodology h2 { font-size: 48px; }
+.methodology h2, .framework-slide h2 { font-size: 48px; }
 .stats .card { text-align: center; padding-block: 8px; font-size: 19px; }
 .stats strong { display: block; color: var(--accent-ink); font-size: 39px; line-height: 1.1; }
 .methods { font-size: 19px; line-height: 1.25; }

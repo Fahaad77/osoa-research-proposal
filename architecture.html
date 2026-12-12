@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c355e">
+  <title>Agentic AI Writing Assistant · Proposed System Architecture</title>
+  <link rel="stylesheet" href="assets/css/presentation.css">
+  <link rel="stylesheet" href="assets/css/architecture.css">
+  <script defer src="assets/js/architecture.js"></script>
+</head>
+<body class="architecture">
+  <nav class="page-tools" aria-label="Page controls">
+    <a href="index.html#5">← Back to Presentation</a>
+    <button id="architecture-fullscreen" type="button" hidden>Enter fullscreen</button>
+  </nav>
+  <main>
+    <header class="architecture-intro">
+      <p class="kicker">Proposed system architecture</p>
+      <h1>Agentic AI Writing Assistant</h1>
+      <p class="architecture-subtitle">Powered by the OpenAI Agents API</p>
+      <p>During the eight-week intervention, each participant in the experimental group would use a dedicated AI writing tutor. The tutor would use that participant’s memory and interaction history to plan and adapt writing support.</p>
+    </header>
+
+    <section aria-labelledby="diagram-title">
+      <div class="diagram-heading">
+        <h2 id="diagram-title">System architecture</h2>
+        <ul class="legend" aria-label="Component legend">
+          <li><span class="tag native">OpenAI capability</span></li>
+          <li><span class="tag research">Research application</span></li>
+        </ul>
+      </div>
+
+      <div class="system-map">
+        <div class="main-flow">
+          <section class="layer research-layer" aria-labelledby="interface-title">
+            <div class="layer-heading"><h3 id="interface-title">1 · Participant interface</h3><span class="tag research">Research application</span></div>
+            <ul class="nodes four-nodes" aria-label="Participant web interfaces">
+              <li>Participant 01</li><li>Participant 02</li><li>Participant 03</li><li>Participant N</li>
+            </ul>
+            <p>Each participant signs in to their own writing tutor.</p>
+          </section>
+          <div class="connector">↕ <span>Authenticated writing activities and feedback</span></div>
+          <section class="layer research-layer" aria-labelledby="backend-title">
+            <div class="layer-heading"><h3 id="backend-title">2 · Research application backend</h3><span class="tag research">Research application</span></div>
+            <ul class="chips">
+              <li>Participant authentication</li><li>Participant-to-session mapping</li><li>Memory and history store assignment</li><li>Secure API communication</li><li>Research data collection</li>
+            </ul>
+            <p>The application would authorize each request against the participant’s assigned session and stores. Researcher access and exports would require separate permissions.</p>
+            <a class="monitor-link" href="#monitoring">→ Research records and authorized events</a>
+          </section>
+          <div class="connector">↕ <span>Session requests, results, and API events</span></div>
+          <section class="layer native-layer" aria-labelledby="configuration-title">
+            <div class="layer-heading"><h3 id="configuration-title">3 · OpenAI Agents API</h3><span class="tag native">OpenAI capability</span></div>
+            <p><strong>One shared configuration.</strong> The API supports reusable model, tool, orchestration, reasoning, and output settings. The study would supply the pedagogical instructions, learning objectives, and constraints.</p>
+            <ul class="chips"><li>Reasoning model</li><li>Pedagogical instructions</li><li>Learning objectives and constraints</li><li>Tool configuration</li><li>Multi-agent orchestration</li><li>Reasoning and output settings</li></ul>
+          </section>
+          <div class="connector">↓ <span>Same initial settings, independently scoped sessions and stores</span></div>
+          <section class="layer native-layer" aria-labelledby="sessions-title">
+            <div class="layer-heading"><h3 id="sessions-title">4 · Dedicated participant agents</h3><span class="tag native">OpenAI capability</span></div>
+            <ul class="nodes three-nodes" aria-label="Independent sample sessions">
+              <li><b>P001</b>Session A<br>Memory A · History A</li>
+              <li><b>P002</b>Session B<br>Memory B · History B</li>
+              <li><b>P003</b>Session C<br>Memory C · History C</li>
+            </ul>
+            <p>Each durable session has its own ID. The application assigns dedicated memory and history stores and defines the learner profile, learning plan, and adaptive strategies. Learner memory and conversation history stay within the assigned participant scope.</p>
+          </section>
+          <div class="connector">↓ <span>Expanded view of one participant’s agent</span></div>
+          <section class="layer research-layer" aria-labelledby="workflow-title">
+            <div class="layer-heading"><h3 id="workflow-title">5 · Pedagogical execution loop</h3><span class="tag research">Research application</span></div>
+            <p>This ReAct-inspired workflow describes the proposed tutoring behavior supported by the API. It describes instructional steps at the application level.</p>
+            <ol class="loop" aria-label="Reason, plan, act, observe, evaluate, adapt, and repeat">
+              <li>Reason</li><li>Plan</li><li>Act</li><li>Observe</li><li>Evaluate</li><li>Adapt</li><li>Repeat</li>
+            </ol>
+            <p class="memory-link">Execution loop ↔ Persistent learner memory <span>Read prior needs and goals · Record progress and next steps</span></p>
+            <details open>
+              <summary>What each step does</summary>
+              <dl class="capabilities">
+                <dt>Reason and plan</dt><dd>Interpret the writing evidence and choose a task that serves the learner’s current goal.</dd>
+                <dt>Act</dt><dd>Choose a permitted instructional action, execute a tool, or delegate a bounded task when appropriate.</dd>
+                <dt>Observe and evaluate</dt><dd>Review the learner’s response or tool result and assess progress using the study’s rubric.</dd>
+                <dt>Adapt and repeat</dt><dd>Use the evaluation and learner reflection to update the plan for the next activity.</dd>
+              </dl>
+            </details>
+          </section>
+          <div class="connector">↕ <span>Optional delegation and specialist results</span></div>
+          <section class="layer research-layer" aria-labelledby="subagents-title">
+            <div class="layer-heading"><h3 id="subagents-title">6 · Specialized subagents</h3><span class="tag research">Proposed pedagogical roles</span></div>
+            <p>The API supports delegation. The principal tutor would assign these study-specific roles as needed, coordinate their work, and deliver feedback to the learner.</p>
+            <div class="specialists">
+              <details><summary>Writing Assessment Subagent</summary><p>Identifies linguistic and discursive strengths and weaknesses in the learner’s draft.</p></details>
+              <details><summary>Instructional Support Subagent</summary><p>Generates personalized exercises, explanations, and scaffolding.</p></details>
+              <details><summary>Progress Evaluation Subagent</summary><p>Evaluates revisions and recommends subsequent learning activities.</p></details>
+            </div>
+          </section>
+        </div>
+
+        <aside class="layer research-layer monitoring" id="monitoring" aria-labelledby="monitor-title">
+          <div class="layer-heading"><h3 id="monitor-title">7 · Research monitoring</h3><span class="tag research">Research application</span></div>
+          <p class="monitor-source">← From the application backend and authorized API events</p>
+          <dl>
+            <dt>Learning records</dt><dd>Participant engagement, writing submissions, feedback history, learning progress, and interaction frequency.</dd>
+            <dt>Agent activity</dt><dd>Agent actions, tool execution, and subagent delegation drawn from available API events and traces.</dd>
+            <dt>Research data export</dt><dd>The application would combine relevant records for authorized researchers and provide controlled export.</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="personalization" aria-labelledby="personalization-title">
+      <h2 id="personalization-title">One configuration, different learning paths</h2>
+      <p>Illustrative examples. The tutor adapts through learner memory, history, and reasoning while the model weights and initial settings stay fixed.</p>
+      <div class="profiles">
+        <details class="layer research-layer" name="participant-profile" open>
+          <summary><b>P001 · Grammatical accuracy</b><span>Targeted grammar practice</span></summary>
+          <dl class="capabilities"><dt>Learner profile</dt><dd>Can sequence events but shifts verb tense within a paragraph.</dd><dt>Memory</dt><dd>Use a timeline before drafting.</dd><dt>Learning objective</dt><dd>Maintain consistent past tense in a narrative.</dd><dt>Previous activity</dt><dd>Annotated tense shifts in a short draft.</dd><dt>Next activity</dt><dd>Revise a new narrative paragraph with progressively fewer hints.</dd></dl>
+        </details>
+        <details class="layer research-layer" name="participant-profile">
+          <summary><b>P002 · Cohesion and coherence</b><span>Paragraph organization</span></summary>
+          <dl class="capabilities"><dt>Learner profile</dt><dd>Writes clear sentences but changes topics abruptly.</dd><dt>Memory</dt><dd>A reverse outline helped identify off-topic sentences.</dd><dt>Learning objective</dt><dd>Develop one central idea per paragraph.</dd><dt>Previous activity</dt><dd>Grouped supporting ideas under topic sentences.</dd><dt>Next activity</dt><dd>Reorder a draft and add transitions that reflect the relationships between ideas.</dd></dl>
+        </details>
+        <details class="layer research-layer" name="participant-profile">
+          <summary><b>P003 · Academic argumentation</b><span>Evidence-based writing exercises</span></summary>
+          <dl class="capabilities"><dt>Learner profile</dt><dd>States a position clearly but leaves supporting claims unexplained.</dd><dt>Memory</dt><dd>Explain how each example supports the claim.</dd><dt>Learning objective</dt><dd>Connect claims to relevant evidence and reasoning.</dd><dt>Previous activity</dt><dd>Identified unsupported claims in a sample paragraph.</dd><dt>Next activity</dt><dd>Draft an argument using a supplied source and explain how it supports the claim.</dd></dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="study-position" aria-labelledby="study-title">
+      <h2 id="study-title">What the study evaluates</h2>
+      <p>The proposed study uses existing agentic AI infrastructure to examine whether personalized, adaptive writing support improves learners’ independent writing. The application would give all experimental participants the same initial tutor configuration, with separate memory and history supporting individual learning paths.</p>
+    </section>
+    <footer class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">OpenAI technical references</h2>
+      <ul>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/overview">Agents API overview</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/architecture">Architecture</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/configuration">Configuration</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history">Memory and history</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/multi-agent">Multi-agent orchestration</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents-api/observability">Observability</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>

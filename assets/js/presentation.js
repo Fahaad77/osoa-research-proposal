@@ -116,7 +116,7 @@ function openDialog(id) {
 function renderPresenter() {
   if (!presenterWindow || presenterWindow.closed) return;
   const slide = slides[slideNumber];
-  presenterView.heading.textContent = slide.querySelector("h1, h2").textContent;
+  presenterView.heading.textContent = document.getElementById(slide.getAttribute("aria-labelledby")).textContent;
   presenterView.status.textContent = `Slide ${slideNumber + 1} / ${slides.length} · Reveal ${revealCount} / ${builds[slideNumber].length}`;
   presenterView.notes.innerHTML = slide.querySelector(".notes").innerHTML;
   presenterView.previous.disabled = previousButton.disabled;

@@ -205,7 +205,9 @@ strong, b { font-weight: 600; }
 .stats .card { text-align: center; padding-block: 8px; font-size: 19px; }
 .stats strong { display: block; color: var(--accent-ink); font-size: 39px; line-height: 1.1; }
 .methods { font-size: 19px; line-height: 1.25; }
-.methods .stack { gap: 12px; }
+.methods .stack { gap: 18px; }
+.methods table { font-size: 19px; }
+.methods th, .methods td { padding-block: 9px; }
 .methods p + p { margin-top: 5px; }
 .methods .subheading { margin-bottom: 5px; }
 .test-step { padding: 5px 9px; margin-top: 7px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--navy); text-align: center; font-weight: 600; }
@@ -275,8 +277,6 @@ dialog li + li { margin-top: 9px; }
 dialog li a { overflow-wrap: anywhere; }
 dialog dt { font-weight: 700; color: var(--navy); }
 dialog dd { margin: 0 0 10px; }
-.image-dialog { width: min(1150px, calc(100% - 30px)); max-height: 90dvh; }
-.image-dialog img { display: block; width: 100%; height: auto; border-radius: 8px; }
 
 @media screen and (max-aspect-ratio: 1/1) {
   body { background: var(--paper); overflow: visible; }
@@ -308,7 +308,7 @@ dialog dd { margin: 0 0 10px; }
   .cycle-center b { font-size: clamp(14px, 4.4vw, 21px); }
   .cycle-center span { font-size: 12px; }
   .cycle-node { font-size: clamp(11px, 3.2vw, 17px); padding: 4px 5px; }
-  .stage-descriptions, table { font-size: 15px; }
+  .stage-descriptions, .methods table { font-size: 15px; }
   th, td { padding: 5px; }
   .methods-end { display: block; }
   .frag:not(.shown) { display: none; }

@@ -13,5 +13,3 @@ Use **Presenter** or N to open synchronized speaker notes. Use F for fullscreen,
 3. Add `class="frag"` to an element to reveal it in document order. Give related fragments the same `data-build` value to reveal them together.
 4. Preview the slide at its numeric hash and click through every build. Check the browser print preview for the full slide.
 5. Changes pushed to `main` are published by GitHub Pages when the repository is configured to serve the branch root.
-
-The presentation uses original HTML, CSS, and JavaScript based on the visual design of the [SDAIA Academy reference deck](https://sdaiaacademy.github.io/agentic-ai/slides/day1.html#52). IBM Plex Sans is provided under the SIL Open Font License in `assets/fonts/OFL.txt`.
